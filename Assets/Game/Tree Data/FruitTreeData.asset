@@ -15,6 +15,6 @@ MonoBehaviour:
   treeName: FruitTree
   maxHealth: 100
   woodPrefab: {fileID: 4026988788687868377, guid: c0c32672766a81647b04690fc9ed3595, type: 3}
-  minWoodAmount: 2
+  minWoodAmount: 1
   maxWoodAmount: 4
   stumpPrefab: {fileID: 7098389285256826050, guid: fb070a2d31206d9499ecc8a77be0ebf0, type: 3}

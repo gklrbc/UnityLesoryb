@@ -12,7 +12,9 @@ public class GameplayInstaller : MonoInstaller<GameplayInstaller>
     {
         BindCharacterView();
         BindCharacterMover();
+        BindCharacterCarryLog(); // Добавляем регистрацию переноса бревен
         BindCharacterAxeUse();
+        BindCharacterHandSway();
     }
 
     private void BindCharacterView()
@@ -33,6 +35,14 @@ public class GameplayInstaller : MonoInstaller<GameplayInstaller>
             .NonLazy();
     }
 
+    private void BindCharacterCarryLog()
+    {
+        Container
+            .BindInterfacesAndSelfTo<CharacterCarryLog>()
+            .AsSingle()
+            .NonLazy();
+    }
+
     private void BindCharacterAxeUse()
     {
         Container
@@ -40,4 +50,15 @@ public class GameplayInstaller : MonoInstaller<GameplayInstaller>
             .AsSingle()
             .NonLazy();
     }
+    
+
+    private void BindCharacterHandSway()
+    {
+        Container
+            .BindInterfacesAndSelfTo<CharacterHandSway>()
+            .AsSingle()
+            .NonLazy();
+    }
+
+    
 }

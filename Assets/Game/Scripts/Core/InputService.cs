@@ -6,35 +6,36 @@ using Zenject;
 
 public class InputService : IInputService, IInitializable, IDisposable
 {
-    private InputActions _input = new();
+    private readonly InputActions input = new();
 
-    private Vector2 _direction;
-    private bool _isUsing;
+    private Vector2 direction;
+    private bool isUsing;
 
     public event Action JumpPressed;
     public event Action<Vector2> LookPerformed;
     public event Action UseToolPressed;
+    public event Action UseObjPressed; // Реализовали недостающее событие из интерфейса
 
-    public Vector2 Direction => _direction;
-    public bool IsUsing => _isUsing;
-
+    public Vector2 Direction => direction;
+    public bool IsUsing => isUsing;
 
     private void SubscribeToEvents()
     {
-        _input.Enable();
+        input.Enable();
 
-        _input.Player.Walking.started += OnMove;
-        _input.Player.Walking.performed += OnMove;
-        _input.Player.Walking.canceled += OnMove;
-        _input.Player.Jump.started += OnJump;
-        _input.Player.UseTool.started += OnUse;
-        _input.Player.UseTool.canceled += OnUse;
-        _input.Player.Look.performed += OnLook;
+        input.Player.Walking.started += OnMove;
+        input.Player.Walking.performed += OnMove;
+        input.Player.Walking.canceled += OnMove;
+        input.Player.Jump.started += OnJump;
+        input.Player.UseTool.started += OnUse;
+        input.Player.UseTool.canceled += OnUse;
+        input.Player.Look.performed += OnLook;
+        input.Player.UseObj.started += OnUseObj; // Подписка на экшен взаимодействия
     }
 
     private void OnMove(InputAction.CallbackContext context)
     {
-        _direction = context.ReadValue<Vector2>();
+        direction = context.ReadValue<Vector2>();
     }
 
     private void OnJump(InputAction.CallbackContext context)
@@ -44,12 +45,17 @@ public class InputService : IInputService, IInitializable, IDisposable
 
     private void OnUse(InputAction.CallbackContext context)
     {
-        _isUsing = context.ReadValueAsButton();
+        isUsing = context.ReadValueAsButton();
 
         if (context.started)
         {
             UseToolPressed?.Invoke();
         }
+    }
+
+    private void OnUseObj(InputAction.CallbackContext context)
+    {
+        UseObjPressed?.Invoke();
     }
 
     private void OnLook(InputAction.CallbackContext context)
@@ -59,15 +65,16 @@ public class InputService : IInputService, IInitializable, IDisposable
 
     private void UnsubscribeFromEvents()
     {
-        _input.Player.Walking.started -= OnMove;
-        _input.Player.Walking.performed -= OnMove;
-        _input.Player.Walking.canceled -= OnMove;
-        _input.Player.Jump.started -= OnJump;
-        _input.Player.UseTool.started -= OnUse;
-        _input.Player.UseTool.canceled -= OnUse;
-        _input.Player.Look.performed -= OnLook;
+        input.Player.Walking.started -= OnMove;
+        input.Player.Walking.performed -= OnMove;
+        input.Player.Walking.canceled -= OnMove;
+        input.Player.Jump.started -= OnJump;
+        input.Player.UseTool.started -= OnUse;
+        input.Player.UseTool.canceled -= OnUse;
+        input.Player.Look.performed -= OnLook;
+        input.Player.UseObj.started -= OnUseObj; // Обязательно отписываемся
 
-        _input.Disable();
+        input.Disable();
     }
 
     public void Dispose()
@@ -80,5 +87,4 @@ public class InputService : IInputService, IInitializable, IDisposable
         Cursor.lockState = CursorLockMode.Locked;
         SubscribeToEvents();
     }
-
 }

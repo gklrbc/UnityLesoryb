@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3234218433630908428}
   - component: {fileID: 6834688523041867959}
   - component: {fileID: 6470099276877046389}
+  - component: {fileID: 774310118779926670}
   m_Layer: 0
   m_Name: PT_Fruit_Tree_01_logs
   m_TagString: Untagged
@@ -133,3 +134,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.7069895, y: 0.6732881, z: 2.172659}
   m_Center: {x: -0.104887486, y: 0.24180855, z: -0.21317118}
+--- !u!114 &774310118779926670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4026988788687868377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e030b7ecaacc47f1a170850b495f6b5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
