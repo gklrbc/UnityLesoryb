@@ -402,7 +402,7 @@ MonoBehaviour:
   <Head>k__BackingField: {fileID: 139606401310005505}
   <MaxSpeed>k__BackingField: 5
   <JumpSpeed>k__BackingField: 5
-  <Sensitivity>k__BackingField: 7
+  <Sensitivity>k__BackingField: 40
   <MaxVerticalAngle>k__BackingField: 60
   <HandContainer>k__BackingField: {fileID: 6153898210238713300}
   <HoldPoint>k__BackingField: {fileID: 8421205674227994710}
